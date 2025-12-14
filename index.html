@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <title>Kilaaa 14 10 25</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at center, #3a0d57, #120018 70%);
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* STAR BACKGROUND */
+    .stars {
+      width: 100%;
+      height: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      background: url('https://i.ibb.co/7QpKsCX/stars.png');
+      background-size: cover;
+      opacity: 0.5;
+      animation: moveStars 20s linear infinite;
+    }
+    @keyframes moveStars {
+      from { transform: translateY(0); }
+      to { transform: translateY(-200px); }
+    }
+
+    .container {
+      width: 100%;
+      padding: 100px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 62px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 0 0 18px rgba(255,255,255,0.3);
+    }
+
+    .subtitle {
+      font-size: 48px;
+      font-weight: 600;
+      background: linear-gradient(90deg, #ff4f9a, #b86bff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    p.desc {
+      font-size: 18px;
+      opacity: 0.85;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6em;
+    }
+
+    /* BUTTON */
+    .btn {
+      margin-top: 40px;
+      padding: 14px 34px;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #ff4f9a, #b86bff);
+      border: none;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 73, 166, 0.6);
+      transition: 0.3s;
+    }
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 30px rgba(255, 73, 166, 0.9);
+    }
+
+    /* NEXT SECTION */
+    .next-section {
+      margin-top: 150px;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .next-section h2 {
+      font-size: 42px;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #ff4f9a, #b86bff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .next-section p {
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.85;
+    }
+
+    music-card {
+	    width: 320px;
+	    background: rgba(255,255,255,0.1);
+	    padding: 25px;
+	    border-radius: 20px;
+	    backdrop-filter: blur(12px);
+	    box-shadow: 0 0 25px rgba(255,255,255,0.15);
+	    text-align: center;
+	    transition: 0.3s;
+	}
+
+	.music-cover {
+	    width: 100%;
+	    border-radius: 15px;
+	    margin-bottom: 20px;
+	}
+
+	.music-title {
+	    font-size: 22px;
+	    margin: 6px 0;
+	}
+
+	.music-artist {
+	    opacity: 0.8;
+	    margin-bottom: 15px;
+	}
+
+	.music-btn {
+	    width: 60px;
+	    height: 60px;
+	    border-radius: 50%;
+	    border: none;
+	    font-size: 25px;
+	    cursor: pointer;
+	    background: linear-gradient(90deg, #ff4f9a, #b86bff);
+	    color: white;
+	    box-shadow: 0 0 20px rgba(255,73,166,0.6);
+	    transition: 0.25s;
+	}
+
+	.music-btn.playing {
+	    transform: scale(1.15);
+	    box-shadow: 0 0 35px rgba(255,73,166,1);
+	}
+
+	.music-bar {
+	    margin-top: 18px;
+	    width: 100%;
+	    height: 6px;
+	    background: rgba(255,255,255,0.2);
+	    border-radius: 20px;
+	    overflow: hidden;
+	}
+
+	.music-bar-fill {
+	    height: 100%;
+	    width: 0%;
+	    background: linear-gradient(90deg, #ff4f9a, #b86bff);
+	    transition: width 0.2s linear;
+	}
+
+	/* LOVE PHOTO SECTION */
+	.love-section {
+	    padding: 120px 20px;
+	    text-align: center;
+	    background: radial-gradient(circle at center, #2b0a41, #0a0015);
+	}
+
+	/* TITLE */
+	.love-title {
+	    font-size: 42px;
+	    font-weight: 700;
+	    margin-bottom: 14px;
+	    background: linear-gradient(90deg, #ff4f9a, #b86bff);
+	    -webkit-background-clip: text;
+	    -webkit-text-fill-color: transparent;
+	}
+
+	.love-subtitle {
+	    opacity: 0.85;
+	    margin-bottom: 50px;
+	    font-size: 17px;
+	}
+
+	/* WRAPPER */
+	.love-wrapper {
+	    width: 320px;
+	    height: 300px;
+	    margin: 0 auto;
+	    position: relative; /* PENTING */
+	}
+
+	/* HEART HALVES */
+	.love-half {
+	    position: absolute; /* hanya di dalam wrapper */
+	    inset: 0;
+	    background-size: cover;
+	    background-position: center;
+	}
+
+	/* LEFT HEART */
+	.love-left {
+	    clip-path: polygon(
+	        50% 92%,
+	        8% 55%,
+	        0% 30%,
+	        10% 10%,
+	        30% 0%,
+	        50% 15%
+	    );
+	}
+
+	/* RIGHT HEART */
+	.love-right {
+	    clip-path: polygon(
+	        50% 92%,
+	        92% 55%,
+	        100% 30%,
+	        90% 10%,
+	        70% 0%,
+	        50% 15%
+	    );
+	}
+
+	/* GLOW */
+	.love-glow {
+	    filter: drop-shadow(0 0 30px rgba(255, 90, 200, 0.75));
+	}
+
+	/* HEART BEAT ANIMATION */
+	@keyframes heartbeat {
+	    0%   { transform: scale(1); }
+	    25%  { transform: scale(1.04); }
+	    50%  { transform: scale(1); }
+	    75%  { transform: scale(1.03); }
+	    100% { transform: scale(1); }
+	}
+
+	/* SPARKLE ANIMATION */
+	@keyframes sparkle {
+	    0% { opacity: 0; transform: scale(0.6); }
+	    50% { opacity: 1; transform: scale(1); }
+	    100% { opacity: 0; transform: scale(0.6); }
+	}
+
+	/* APPLY EFFECT */
+	.love-wrapper {
+	    animation: heartbeat 2.5s infinite;
+	}
+
+	/* SPARKLE ICON */
+	.love-sparkle {
+	    position: absolute;
+	    top: 50%;
+	    left: 50%;
+	    transform: translate(-50%, -50%);
+	    font-size: 28px;
+	    color: #ff8ce6;
+	    animation: sparkle 1.8s infinite;
+	    pointer-events: none;
+	    z-index: 5;
+	}
+
+	/* RESPONSIVE */
+	@media (max-width: 480px) {
+	    .love-wrapper {
+	        width: 260px;
+	        height: 240px;
+	    }
+
+	    .love-title {
+	        font-size: 34px;
+	    }
+	}
+
+    /* SECTION BACKGROUND */
+	.ldr-section {
+	    padding: 100px 20px;
+	    text-align: center;
+	    background: radial-gradient(circle at top, #2b0a41, #0a0015);
+	    color: white;
+	    position: relative;
+	    overflow: hidden;
+	}
+
+	/* STAR PARTICLES */
+	.ldr-section::before {
+	    content: "";
+	    position: absolute;
+	    top: 0; left: 0;
+	    width: 100%; height: 100%;
+	    background: url('https://i.ibb.co/5xB8pZV/stars.png');
+	    opacity: 0.25;
+	    pointer-events: none;
+	}
+
+	/* TITLE */
+	.ldr-title {
+	    font-size: 42px;
+	    font-weight: 700;
+	    line-height: 1.3;
+	    background: linear-gradient(45deg, #ff4fc8, #c471ff);
+	    -webkit-background-clip: text;
+	    color: transparent;
+	    margin-bottom: 10px;
+	}
+
+	/* SUBTITLE */
+	.ldr-subtitle {
+	    font-size: 17px;
+	    opacity: 0.8;
+	    margin-bottom: 60px;
+	}
+
+	/* MAIN WRAPPER */
+	.ldr-container {
+	    display: flex;
+	    justify-content: center;
+	    align-items: center;
+	    gap: 40px;
+	}
+
+	/* CARDS */
+	.ldr-card {
+	    width: 230px;
+	    padding: 25px;
+	    background: rgba(255,255,255,0.05);
+	    border-radius: 18px;
+	    backdrop-filter: blur(6px);
+	    border: 1px solid rgba(255,255,255,0.1);
+	    box-shadow: 0 0 20px rgba(255, 90, 200, 0.25);
+	}
+
+	.ldr-icon {
+	    font-size: 22px;
+	}
+
+	.ldr-text {
+	    margin-top: 10px;
+	    font-size: 18px;
+	}
+
+	/* LINE EFFECT (ENERGY LINK) */
+	.ldr-link {
+	    width: 140px;
+	    height: 3px;
+	    position: relative;
+	}
+
+	.ldr-line {
+	    width: 100%;
+	    height: 3px;
+	    background: linear-gradient(90deg, transparent, #ff4fc8, #b56bff, transparent);
+	    filter: blur(4px);
+	    animation: pulse 2s infinite;
+	}
+
+	@keyframes pulse {
+	    0% { opacity: 0.5; }
+	    50% { opacity: 1; }
+	    100% { opacity: 0.5; }
+	}
+
+	/* QUOTE */
+	.ldr-quote {
+	    margin-top: 70px;
+	    font-style: italic;
+	    opacity: 0.6;
+	    font-size: 16px;
+	}
+
+	/* MOZAIK ALBUM */
+	.word {
+	  display: flex;
+	  justify-content: center;
+	  gap: 18px;
+	  margin-bottom: 30px;
+	  flex-wrap: wrap;
+	}
+
+	.letter {
+	  display: grid;
+	  grid-template-columns: repeat(5, 1fr);
+	  gap: 6px;
+	}
+
+	/* KOTAK FOTO */
+	.letter div,
+	.photo-box {
+	  width: 26px;
+	  height: 26px;
+	  border-radius: 6px;
+	  background-size: cover;
+	  background-position: center;
+	  box-shadow: 0 0 10px rgba(255,90,200,0.6);
+	  cursor: pointer;
+	  transition: 0.25s;
+	}
+
+	.letter div:hover {
+	  transform: scale(1.25);
+	}
+
+	/* LOVE */
+	.album-love {
+	  font-size: 42px;
+	  margin: 20px 0 35px;
+	  animation: heartbeat 2s infinite;
+	}
+
+	/* RESPONSIVE */
+	@media (max-width: 480px) {
+	  .letter div {
+	    width: 22px;
+	    height: 22px;
+	  }
+	}
+
+	.video-album{
+	  padding:120px 20px;
+	  text-align:center;
+	}
+
+	.video-grid{
+	  display:grid;
+	  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+	  gap:35px;
+	  max-width:1000px;
+	  margin:auto;
+	}
+
+	.video-card{
+	  background:rgba(255,255,255,.07);
+	  padding:18px;
+	  border-radius:22px;
+	  cursor:pointer;
+	  transition:.3s;
+	  backdrop-filter:blur(8px);
+	  box-shadow:0 0 25px rgba(255,90,200,.25);
+	}
+
+	.video-card:hover{
+	  transform:translateY(-6px) scale(1.02);
+	  box-shadow:0 0 40px rgba(255,90,200,.45);
+	}
+
+	.video-card img{
+	  width:100%;
+	  aspect-ratio:16/9;
+	  object-fit:cover;
+	  border-radius:16px;
+	  margin-bottom:12px;
+	}
+
+	.video-card span{
+	  font-size:13px;
+	  opacity:.75;
+	}
+
+	.video-card h4{
+	  margin-top:6px;
+	  font-size:18px;
+	}
+
+	/* ENDING SECTION */
+	.ending-section {
+	    padding: 120px 20px 80px 20px;
+	    text-align: center;
+	    background: radial-gradient(circle at top, #2b0a41, #0a0015);
+	    color: white;
+	    position: relative;
+	    overflow: hidden;
+	}
+
+	/* Stars overlay */
+	.ending-section::before {
+	    content: "";
+	    position: absolute;
+	    top: 0; left: 0;
+	    width: 100%; height: 100%;
+	    background: url('https://i.ibb.co/5xB8pZV/stars.png');
+	    opacity: 0.25;
+	    pointer-events: none;
+	}
+
+	/* TITLE */
+	.ending-title {
+	    font-size: 48px;
+	    font-weight: 700;
+	    line-height: 1.3;
+	    margin-bottom: 60px;
+	}
+
+	.ending-title .pink {
+	    background: linear-gradient(45deg, #ff4fc8, #ff8ce6);
+	    -webkit-background-clip: text;
+	    color: transparent;
+	}
+
+	.ending-title .purple {
+	    background: linear-gradient(45deg, #c471ff, #8d4cff);
+	    -webkit-background-clip: text;
+	    color: transparent;
+	}
+
+	/* CARD */
+	.ending-card {
+	    margin: 0 auto;
+	    width: 500px;
+	    max-width: 95%;
+	    padding: 40px 30px;
+	    background: rgba(255,255,255,0.05);
+	    border-radius: 22px;
+	    backdrop-filter: blur(6px);
+	    border: 1px solid rgba(255,255,255,0.12);
+	    box-shadow: 0 0 35px rgba(180, 90, 255, 0.25);
+	}
+
+	.ending-heart {
+	    font-size: 32px;
+	    margin-bottom: 15px;
+	}
+
+	.ending-text {
+	    font-size: 17px;
+	    opacity: 0.9;
+	    line-height: 1.6;
+	}
+
+	/* FOOTER */
+	.ending-footer {
+	    margin-top: 35px;
+	    font-size: 14px;
+	    opacity: 0.7;
+	}
+
+	/* LOVE POPUP */
+	.love-popup {
+	    display: none;
+	    position: fixed;
+	    inset: 0;
+	    background: rgba(0,0,0,0.85);
+	    backdrop-filter: blur(6px);
+	    z-index: 9999;
+
+	    /* FIX SCROLL */
+	    overflow-y: auto;
+
+	    justify-content: center;
+	    align-items: flex-start;
+	    padding: 40px 20px;
+	}
+
+	/*.love-popup-content {
+	    background: radial-gradient(circle at top, #2b0a41, #0a0015);
+	    padding: 40px 30px;
+	    border-radius: 25px;
+	    max-width: 900px;
+	    width: 100%;
+	    color: white;
+	    box-shadow: 0 0 40px rgba(255, 90, 200, 0.4);
+	    position: relative;
+	    animation: popupZoom 0.4s ease;
+    	max-height: none;
+	}*/
+
+	/* VIDEO POPUP KHUSUS */
+	.video-popup-content{
+	  background: radial-gradient(circle at top, #2b0a41, #0a0015);
+	  padding: 22px;
+	  border-radius: 22px;
+	  width: 100%;
+	  max-width: 720px;   /* DESKTOP */
+	  margin: auto;
+	}
+
+	@media (max-width: 600px){
+	  .video-popup-content{
+	    max-width: 95%;
+	    padding: 16px;
+	  }
+	}
+
+	.love-popup {
+	    -webkit-overflow-scrolling: touch;
+	}
+
+	@keyframes popupZoom {
+	    from { transform: scale(0.8); opacity: 0; }
+	    to { transform: scale(1); opacity: 1; }
+	}
+
+	.love-close {
+	    position: absolute;
+	    top: 18px;
+	    right: 22px;
+	    font-size: 30px;
+	    cursor: pointer;
+	    opacity: 0.7;
+	}
+
+	.love-close:hover {
+	    opacity: 1;
+	}
+
+	.love-popup-title {
+	    text-align: center;
+	    font-size: 36px;
+	    margin-bottom: 40px;
+	    background: linear-gradient(90deg,#ff4f9a,#b86bff);
+	    -webkit-background-clip: text;
+	    -webkit-text-fill-color: transparent;
+	}
+
+	/* GRID */
+	.love-popup-grid {
+	    display: grid;
+	    grid-template-columns: repeat(2, 1fr);
+	    gap: 40px;
+	}
+
+	/* PERSON CARD */
+	.love-person {
+	    text-align: center;
+	}
+
+	.love-person img {
+	    width: 100%;
+	    max-height: 420px;
+	    object-fit: cover;
+	    border-radius: 20px;
+	    margin-bottom: 18px;
+	    box-shadow: 0 0 25px rgba(255,255,255,0.25);
+	}
+
+	.love-person h3 {
+	    font-size: 24px;
+	    margin-bottom: 8px;
+	}
+
+	.love-person p {
+	    display: flex;
+	    justify-content: center;
+	    gap: 6px;
+	    font-size: 15px;
+	}
+
+	/* RESPONSIVE */
+	@media (max-width: 768px) {
+	    .love-popup-grid {
+	        grid-template-columns: 1fr;
+	    }
+
+	    .love-popup-title {
+	        font-size: 28px;
+	    }
+	}
+
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <div class="container">
+    <h1>Kenangan Kilaaa</h1>
+    <div class="subtitle" data-aos="fade-up" data-aos-duration="3000">Untuk Akimm & Lailaa Acuuu.</div>
+    <p class="desc">
+      Tempat menyimpan cerita, foto, dan lagu favorit kalian berdua.
+      Semua momen spesial tersimpan di sini.
+    </p>
+
+    <button class="btn" onclick="scrollToNext()">Lihat Cerita Kita</button>
+  </div>
+
+  <div class="next-section" id="next">
+  	<p style="font-size: 15px !important; font-weight: bold;"><i style="margin-right: 10px; color: #ff4f9a; margin-bottom: 20px;" class="fa-solid fa-music"></i>Our Playlist</p>
+    <h2>Lagu Favorit Kita<i style="margin-left: 10px; color: #464685 !important; margin-bottom: 20px;" class="fa-solid fa-music"></i></h2>
+    <p style="margin-bottom:40px;">Lagu yang selalu ngingetin kita satu sama lain ❤️</p>
+
+    <!-- MUSIC LIST -->
+
+    <div style="display:flex; align-items:center; justify-content: center; flex-wrap: wrap;">
+
+      <!-- SONG 1 -->
+      <div class="music-card">
+	    <img class="music-cover" src="monolog.jpg" />
+
+	    <h3 class="music-title">MONOLOG</h3>
+	    <p class="music-artist">Pamungkas</p>
+
+	    <audio id="music1" src="monolog.mp4"></audio>
+
+	    <button class="music-btn" onclick="toggleMusic('music1', this)">
+	        ▶
+	    </button>
+
+	    <div class="music-bar">
+	        <div class="music-bar-fill" id="musicBarFill"></div>
+	    </div>
+	</div>
+
+      <!-- SONG 2 -->
+      <!-- <div style="width:320px; background:rgba(255,255,255,0.1); padding:25px; border-radius:20px; backdrop-filter:blur(10px); box-shadow:0 0 25px rgba(255,255,255,0.15);">
+        <img src="https://i.ibb.co/VT0f1nM/music-cover.jpg" style="width:100%; border-radius:15px; margin-bottom:20px;" />
+        <h3 style="margin-bottom:6px; font-size:22px;">Judul Lagu 2</h3>
+        <p style="opacity:0.8; margin-bottom:15px;">Nama Penyanyi 2</p>
+        <audio id="music2" src="assets/music2.mp3"></audio>
+        <button onclick="toggleMusic('music2')" style="padding:12px 30px; border-radius:50px; border:none; background:linear-gradient(90deg, #ff4f9a, #b86bff); color:#fff; font-size:18px; cursor:pointer; box-shadow:0 0 20px rgba(255,73,166,0.5);">Play / Pause</button>
+      </div> -->
+
+      <!-- SONG 3 -->
+      <!-- <div style="width:320px; background:rgba(255,255,255,0.1); padding:25px; border-radius:20px; backdrop-filter:blur(10px); box-shadow:0 0 25px rgba(255,255,255,0.15);">
+        <img src="https://i.ibb.co/VT0f1nM/music-cover.jpg" style="width:100%; border-radius:15px; margin-bottom:20px;" />
+        <h3 style="margin-bottom:6px; font-size:22px;">Judul Lagu 3</h3>
+        <p style="opacity:0.8; margin-bottom:15px;">Nama Penyanyi 3</p>
+        <audio id="music3" src="assets/music3.mp3"></audio>
+        <button onclick="toggleMusic('music3')" style="padding:12px 30px; border-radius:50px; border:none; background:linear-gradient(90deg, #ff4f9a, #b86bff); color:#fff; font-size:18px; cursor:pointer; box-shadow:0 0 20px rgba(255,73,166,0.5);">Play / Pause</button>
+      </div> -->
+
+    </div>
+
+    <!-- SECTION: CERITA KITA -->
+	<div style="padding:120px 20px 40px 20px; text-align:center;">
+		<h2 style="font-size:58px; font-weight:700; background:linear-gradient(90deg,#ff4f9a,#b86bff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:10px;">Cerita Kita</h2>
+		<p style="opacity:0.9; font-size:18px; margin-bottom:80px;">Setiap momen bersama adalah kenangan yang tidak akan pernah terlupakan</p>
+	</div>
+
+
+	<!-- CARD KENANGAN PERTAMA KETEMU -->
+	<div style="
+	width:90%; max-width:1000px; margin:0 auto 120px auto; display:flex; flex-wrap:wrap; gap:40px; justify-content:center;
+	background:rgba(255,255,255,0.05); padding:40px; border-radius:30px; backdrop-filter:blur(12px);
+	box-shadow:0 0 40px rgba(255,255,255,0.1);
+	">
+
+
+		<div style="flex:1; min-width:280px;">
+			<div style="background:#ff4f9a33; display:inline-block; padding:6px 14px; font-size:14px; border-radius:20px; margin-bottom:15px;">❤️ Kenangan #1</div>
+
+
+			<h3 style="font-size:36px; margin-bottom:10px; font-weight:700;">Pertama kali ketemu ✨</h3>
+
+
+			<p style="opacity:0.85; line-height:1.6; margin-bottom:25px;">Moment ketika kita pertama kali bertemu adalah di emel, ketika aku buka global chat terus aku liat ada akun yang bernama narpyuu terus aku nyoba buat follow dia dan eh ternyata di fb, kemudian aku mabar sama dia habis itu ngajakin immo bareng dan minta no wa tapi kyak modus njir akunya awkwkwkwk.</p>
+
+
+			<p style="opacity:0.85; margin-bottom:10px;">📅 9 Oktober 2025</p>
+			<p style="opacity:0.85;">📍 Mobile Legends Bang Bang</p>
+		</div>
+
+
+		<div style="flex:1; min-width:380px; display:flex; justify-content:center; align-items:center;">
+			<img src="modus.jpeg" style="width:100%; border-radius:20px; cursor:pointer;" onclick="showPreview(this.src)" />
+		</div>
+	</div>
+
+	<section class="love-section">
+	    <h2 class="love-title">Kita dalam satu ❤️</h2>
+	    <p class="love-subtitle">
+	        Dua hati, dua wajah, tapi satu rasa yang sama ✨
+	    </p>
+
+	    <div class="love-wrapper love-glow" style="cursor: pointer !important;">
+	        <!-- FOTO KAMU (KIRI) -->
+	        <div class="love-half love-left"
+	             style="background-image:url('lala.jpg');">
+	        </div>
+
+	        <!-- FOTO CEWEK KAMU (KANAN) -->
+	        <div class="love-half love-right"
+	             style="background-image:url('akim.png');">
+	        </div>
+	        <!-- SPARKLE TENGAH -->
+   			<!-- <div class="love-sparkle">✨</div> -->
+	    </div>
+	</section>
+
+
+	<section class="ldr-section">
+	    <h2 class="ldr-title">Walau jauh, aku tetap ngerasa<br>kamu deket</h2>
+	    <p class="ldr-subtitle">Jarak hanya angka, yang penting hati kita selalu terhubung dan terikat satu sama lain 🌙</p>
+
+	    <div class="ldr-container" style="margin-bottom: 20px !important;">
+	        <div class="ldr-card">
+	            <span class="ldr-icon">📍</span>
+	            <p class="ldr-text">You — <strong>Di Lampung</strong> 🌸</p>
+	        </div>
+
+	        <div class="ldr-link">
+	            <div class="ldr-line"></div>
+	        </div>
+
+	        <div class="ldr-card">
+	            <span class="ldr-icon">📍</span>
+	            <p class="ldr-text">Me — <strong>Di Jatim</strong> ❤️</p>
+	        </div>
+	    </div>
+
+	    <p class="ldr-quote">“Far from the eyes, close to the heart, that's Akimm and Lailaa.”</p>
+	</section>
+
+	<section class="album-section">
+	  <!-- <h2 class="album-title">Our Album</h2>
+	  <p class="album-subtitle">Album Kenangan Kita</p> -->
+
+	  <p style="font-size: 15px !important; font-weight: bold;"><i style="margin-right: 10px; color: #ff4f9a; margin-bottom: 20px; margin-top: 20px;" class="fa-solid fa-music"></i>Our Album</p>
+    <h2>Album Kenangan Kita<i style="margin-left: 10px; color: #464685 !important; margin-bottom: 20px;" class="fa-solid fa-image"></i></h2>
+    <p style="margin-bottom:40px;">Tiap momen bersama kamu bakal aku selalu ingetin selamanaaa ❤️</p>
+
+	  <!-- AKIMM -->
+	  <div class="word">
+	    <div class="letter a"></div>
+	    <div class="letter k"></div>
+	    <div class="letter i"></div>
+	    <div class="letter m"></div>
+	    <div class="letter m"></div>
+	  </div>
+
+	  <!-- LOVE -->
+	  <div class="album-love">❤️</div>
+
+	  <!-- LAILAA -->
+	  <div class="word">
+	    <div class="letter l"></div>
+	    <div class="letter a"></div>
+	    <div class="letter i"></div>
+	    <div class="letter l"></div>
+	    <div class="letter a"></div>
+	    <div class="letter a"></div>
+	  </div>
+	</section>
+
+	<section class="video-album">
+	  <p style="font-size:15px;font-weight:bold;">
+	    <i class="fa-solid fa-video" style="margin-right:8px;color:#ff4f9a"></i>
+	    Our Video Memories
+	  </p>
+
+	  <h2 style="margin-bottom:15px;">
+	    Album Video Kita
+	    <i class="fa-solid fa-heart" style="margin-left:8px;color:#ff4f9a"></i>
+	  </h2>
+
+	  <p style="margin-bottom:50px;opacity:.85;">
+	    Momen bergerak yang selalu bikin aku kangen kamu 💗
+	  </p>
+
+	  <div class="video-grid">
+
+	    <!-- ULANGI SAMPAI 13 -->
+	    <div class="video-card" onclick="openVideo('video/1.mp4')">
+	      <img src="video/thumb1.jpeg">
+	      <span>📅 1 Des 2025</span>
+	      <h4>Dia ku anggap segalanya bagiku 💕</h4>
+	    </div>
+
+	    <div class="video-card" onclick="openVideo('video/2.mp4')">
+	      <img src="video/thumb2.jpeg">
+	      <span>📅 2 Des 2025</span>
+	      <h4>Prank sad jir awkwkwk 😭</h4>
+	    </div>
+
+	    <div class="video-card" onclick="openVideo('video/3.mp4')">
+	      <img src="video/thumb3.jpeg">
+	      <span>📅 20 Nov 2025</span>
+	      <h4>Anggap aja dia yang main natan 💕</h4>
+	    </div>
+
+	    <div class="video-card" onclick="openVideo('video/4.mp4')">
+	      <img src="video/thumb4.jpeg">
+	      <span>📅 16 Nov 2025</span>
+	      <h4>Lutunaa cewe acuuu 😭</h4>
+	    </div>
+
+	    <div class="video-card" onclick="openVideo('video/5.mp4')">
+	      <img src="video/thumb5.jpeg">
+	      <span>📅 2 Nov 2025</span>
+	      <h4>Olwes happy yaa laa 💕</h4>
+	    </div>
+
+	    <div class="video-card" onclick="openVideo('video/6.mp4')">
+	      <img src="video/thumb6.jpeg">
+	      <span>📅 1 Nov 2025</span>
+	      <h4>Ntuu pas aku kangen bgt sama diaa 😭</h4>
+	    </div>
+
+	    <div class="video-card" onclick="openVideo('video/7.mp4')">
+	      <img src="video/thumb7.jpeg">
+	      <span>📅 29 Okt 2025</span>
+	      <h4>Ini yang paling lucu siee, ciuss deh 💕</h4>
+	    </div>
+
+	    <div class="video-card" onclick="openVideo('video/8.mp4')">
+	      <img src="video/thumb8.jpeg">
+	      <span>📅 26 Okt 2025</span>
+	      <h4>Mw kayak gimana pun kamu, bagi ku tetep cantii lucuu imup 😭</h4>
+	    </div>
+
+	    <div class="video-card" onclick="openVideo('video/9.mp4')">
+	      <img src="video/thumb9.jpeg">
+	      <span>📅 22 Okt 2025</span>
+	      <h4>First post diaa di sw 💕</h4>
+	    </div>
+
+	    <div class="video-card" onclick="openVideo('video/10.mp4')">
+	      <img src="video/thumb10.jpeg">
+	      <span>📅 14 Okt 2025</span>
+	      <h4>Modus pedekate sama diaa akwkwkwwk 😭</h4>
+	    </div>
+
+	    <div class="video-card" onclick="openVideo('video/11.mp4')">
+	      <img src="video/thumb11.jpeg">
+	      <span>📅 14 Des 2025</span>
+	      <h4>Ku ngeliatnya cute banget diaa 💕</h4>
+	    </div>
+
+	    <div class="video-card" onclick="openVideo('video/12.mp4')">
+	      <img src="video/thumb12.jpeg">
+	      <span>📅 10 Des 2025</span>
+	      <h4>Emel chemistry wlekkk 😭</h4>
+	    </div>
+
+	    <div class="video-card" onclick="openVideo('video/13.mp4')">
+	      <img src="video/thumb13.jpeg">
+	      <span>📅 9 Des 2025</span>
+	      <h4>Emel lagi dong with diaa 💕</h4>
+	    </div>
+
+	    <div class="video-card" onclick="openVideo('video/14.mp4')">
+	      <img src="video/thumb14.jpeg">
+	      <span>📅 7 Des 2025</span>
+	      <h4>Ku sayang banget sama diaa 😭</h4>
+	    </div>
+
+	  </div>
+	</section>
+
+	<section class="ending-section">
+	    <h2 class="ending-title">
+	        Setiap kenangan kita<br>
+	        tersimpan <span class="pink">di sini,</span><br>
+	        <span class="purple">selamanya</span>
+	    </h2>
+
+	    <div class="ending-card" style="margin-bottom: 20px !important;">
+	        <div class="ending-heart">💗</div>
+	        <p class="ending-text">
+	            Aku cuman pengen ngucapin makasih sebanya banya nya ya laa, karena kmu sudaa selalu menerima akuu selalu maafin akuu selalu percaya akuu selalu ngertiin akuu, makasih yaa cewe akuu, akuu bakal ngasih yang terbaik ke kmu sayang, semogaa kita bisa selamanyaaa. Aamiin
+	        </p>
+	    </div>
+
+	    <p class="ending-footer">Made with ❤️ from akimm to lailaa acuuu</p>
+	</section>
+   
+  </div>
+
+  <!-- PREVIEW POPUP -->
+	<div id="imgPreview" style="
+	    display:none; 
+	    position:fixed; 
+	    top:0; left:0; width:100%; height:100%; 
+	    background:rgba(0,0,0,0.85);
+	    backdrop-filter: blur(4px);
+	    justify-content:center; 
+	    align-items:center; 
+	    z-index:9999;
+	">
+	    <img id="previewImg" src="" style="
+	        max-width:90%; 
+	        max-height:90%; 
+	        border-radius:20px; 
+	        box-shadow:0 0 25px rgba(255,255,255,0.3);
+	        transition:0.3s ease;
+	    ">
+	</div>
+
+	<!-- LOVE POPUP -->
+	<div id="lovePopup" class="love-popup">
+	    <div class="love-popup-content">
+
+	        <!-- CLOSE -->
+	        <span class="love-close">&times;</span>
+
+	        <h2 class="love-popup-title">💗 Dua Hati, Satu Cerita</h2>
+
+	        <div class="love-popup-grid">
+
+	            <!-- KAMU -->
+	            <div class="love-person">
+	                <img src="lala.jpg" alt="Lailaa">
+	                <h3>Lailaa Acuuu</h3>
+	                <p>👤 <strong>Nama:</strong> Lailaa</p>
+				    <p>🎂 <strong>Umur:</strong> 16 Tahun</p>
+				    <p>📍 <strong>Askot:</strong> Lampung</p>
+				    <p>🍜 <strong>Makanan Fav:</strong> Seblak</p>
+				    <p>🎨 <strong>Warna Fav:</strong> Ga ada, yang penting ga mencolok</p>
+				    <p>🎵 <strong>Lagu Fav:</strong> Monolog - Pamungkas</p>
+				    <p>🎮 <strong>Game Fav:</strong> Mobile Legends</p>
+				    <p>🦸 <strong>Hero Fav:</strong> Floryn</p>
+	            </div>
+
+	            <!-- CEWEK KAMU -->
+	            <div class="love-person">
+	                <img src="akim.png" alt="Akimm">
+	                <h3>Akimm</h3>
+	                <p>👤 <strong>Nama:</strong> Akimm</p>
+				    <p>🎂 <strong>Umur:</strong> 18 Tahun</p>
+				    <p>📍 <strong>Askot:</strong> Jawa Timur</p>
+				    <p>🍗 <strong>Makanan Fav:</strong> Ayam Geprek</p>
+				    <p>🎨 <strong>Warna Fav:</strong> Biru, Hijau</p>
+				    <p>🎵 <strong>Lagu Fav:</strong> Monolog - Pamungkas</p>
+				    <p>🎮 <strong>Game Fav:</strong> Mobile Legends</p>
+				    <p>🦸 <strong>Hero Fav:</strong> Natan</p>
+	            </div>
+
+	        </div>
+
+	    </div>
+	</div>
+
+	<!-- <div id="videoPopup" class="love-popup">
+	  <div class="love-popup-content">
+	    <span class="love-close" onclick="closeVideo()">&times;</span>
+
+	    <video id="popupVideo" controls playsinline
+	      style="width:100%;border-radius:20px;box-shadow:0 0 30px rgba(255,90,200,.4)">
+	    </video>
+	  </div>
+	</div> -->
+
+	<div id="videoPopup" class="love-popup">
+	  <div class="video-popup-content">
+
+	    <span class="love-close" onclick="closeVideo()">&times;</span>
+
+	    <video id="popupVideo"
+	      controls
+	      playsinline
+	      style="
+	        width:100%;
+	        max-height:60vh;
+	        border-radius:16px;
+	        object-fit:contain;
+	      ">
+	    </video>
+
+	  </div>
+	</div>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+
+  <script>
+    function scrollToNext() {
+      document.getElementById('next').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+<script>
+    function scrollToNext() {
+      document.getElementById('next').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleMusic(id, btn) {
+	    const music = document.getElementById(id);
+
+	    if (music.paused) {
+	        music.play();
+	        btn.classList.add("playing");
+	        btn.innerHTML = "⏸";
+	    } else {
+	        music.pause();
+	        btn.classList.remove("playing");
+	        btn.innerHTML = "▶";
+	    }
+
+	    music.ontimeupdate = () => {
+	        const bar = document.getElementById("musicBarFill");
+	        bar.style.width = (music.currentTime / music.duration) * 100 + "%";
+	    };
+	}
+
+	function showPreview(src) {
+	    const popup = document.getElementById("imgPreview");
+	    const img = document.getElementById("previewImg");
+
+	    img.src = src;
+	    popup.style.display = "flex";
+	}
+
+	document.getElementById("imgPreview").addEventListener("click", function() {
+	    this.style.display = "none";
+	});
+
+	const loveWrapper = document.querySelector('.love-wrapper');
+    const lovePopup = document.getElementById('lovePopup');
+    const loveClose = document.querySelector('.love-close');
+
+    loveWrapper.addEventListener('click', () => {
+        lovePopup.style.display = 'flex';
+    });
+
+    loveClose.addEventListener('click', () => {
+        lovePopup.style.display = 'none';
+    });
+
+    lovePopup.addEventListener('click', (e) => {
+        if (e.target === lovePopup) {
+            lovePopup.style.display = 'none';
+        }
+    });
+
+    /* JUMLAH FOTO DALAM FOLDER */
+	const totalPhotos = 45; // ganti sesuai jumlah foto kamu
+
+	/* PATH FOTO */
+	const photoPath = "album/";
+
+	/* INDEX GLOBAL */
+	let photoIndex = 1;
+
+	/* POLA HURUF */
+	const letters = {
+	  a: ["01110","10001","11111","10001","10001"],
+	  k: ["10010","10100","11000","10100","10010"],
+	  i: ["11111","00100","00100","00100","11111"],
+	  m: ["10001","11011","10101","10001","10001"],
+	  l: ["10000","10000","10000","10000","11111"]
+	};
+
+	function showPreview(src) {
+	  const popup = document.getElementById("imgPreview");
+	  const img = document.getElementById("previewImg");
+
+	  img.src = src;
+	  popup.style.display = "flex";
+	}
+
+	/* GENERATE */
+	document.querySelectorAll('.letter').forEach(letter => {
+	  const type = [...letter.classList].find(c => letters[c]);
+
+	  letters[type].forEach(row => {
+	    row.split('').forEach(bit => {
+	      const box = document.createElement('div');
+
+	      if (bit === "1") {
+	        const currentSrc = `${photoPath}${photoIndex}.jpeg`; // ⬅ SIMPAN DULU
+
+	        box.style.backgroundImage = `url('${currentSrc}')`;
+	        box.onclick = () => showPreview(currentSrc); // ⬅ PAKE YG BENER
+
+	        photoIndex++;
+	        if (photoIndex > totalPhotos) photoIndex = 1;
+	      } else {
+	        box.style.visibility = "hidden";
+	      }
+
+	      letter.appendChild(box);
+	    });
+	  });
+	});
+
+	document.getElementById("imgPreview").addEventListener("click", function() {
+	  this.style.display = "none";
+	});
+
+	function openVideo(src){
+	  const popup = document.getElementById("videoPopup");
+	  const video = document.getElementById("popupVideo");
+
+	  video.src = src;
+	  popup.style.display = "flex";
+
+	  // DELAY dikit biar aman di HP
+	  setTimeout(() => {
+	    video.play();
+	  }, 200);
+	}
+
+	function closeVideo(){
+	  const popup = document.getElementById("videoPopup");
+	  const video = document.getElementById("popupVideo");
+
+	  video.pause();
+	  video.src = "";
+	  popup.style.display = "none";
+	}
+
+  </script>
+
+</body>
+</html>
